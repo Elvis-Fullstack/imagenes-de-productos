@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+/* =========================================================================
+   ESCALA TIPOGRÁFICA NOMBRADA (Geist Sans + Geist Mono)
+   ========================================================================= */
+.heading-5 {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.heading-6 {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.title-2 {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.title-3 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 500;
+}
+
+.title-4 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+}
+
+.body-6 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+}
+
+.button-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+}
+
+.button-xsm {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+}
+
+.caption-3 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+}
+
+.caption-4 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+}
+
+.caption-5 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 400;
+}
+
+/* =========================================================================
+   MARCO SINCRONIZADO 16:9 (1:1 entre fondo, video, canvas y hotspots)
+   ========================================================================= */
+.stage-frame {
+  width: max(100vw, calc(100dvh * 16 / 9));
+  height: max(100dvh, calc(100vw * 9 / 16));
+  flex-shrink: 0;
+}
+
+@media (max-width: 767px) and (max-aspect-ratio: 16/9) {
+  .stage-frame {
+    width: 100vw;
+    height: calc(100vw * 9 / 16);
+  }
+}
+
+/* =========================================================================
+   ANIMACIONES GPU (solo transform y opacity)
+   ========================================================================= */
+@keyframes hotspotPulse {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.48;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0.92;
+  }
+}
+
+@keyframes cutoutFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+.hotspot-pulse-ring {
+  animation: hotspotPulse 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.cutout-levitate {
+  animation: cutoutFloat 3.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hotspot-pulse-ring,
+  .cutout-levitate {
+    animation: none;
+    transform: none;
+  }
+
+  .ui-surface-motion {
+    translate: none;
+    scale: none;
+    transform: none;
+    transition-property: opacity;
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ui-interactive-motion,
+  .ui-interactive-motion:hover,
+  .ui-interactive-motion:active {
+    translate: none;
+    scale: none;
+    transform: none;
+    transition-property: opacity, background-color, border-color, color;
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ui-scale-motion,
+  .ui-scale-motion:hover,
+  .ui-scale-motion:active {
+    scale: none;
+    transition-property: opacity, background-color, border-color, color;
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}

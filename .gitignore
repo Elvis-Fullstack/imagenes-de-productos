@@ -1,0 +1,10 @@
+# Dependencias y artefactos de compilación
+/node_modules
+/.next
+/out
+/build
+
+# Archivos locales del sistema y TypeScript
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
